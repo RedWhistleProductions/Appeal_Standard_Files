@@ -1,3 +1,6 @@
+#include <string>
+#include <cstdlib>
+static std::string Appeal_Default_Resources() { const char *p=std::getenv("APPEAL_RESOURCE_FOLDER");return p&&*p?p:"./Resources"; }
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
@@ -9,6 +12,8 @@
 #include <vector>
 
 #include "Named_List.h"
+#include <cstdlib>
+
 
 namespace fs = std::filesystem;
 
@@ -45,7 +50,7 @@ struct File_Handle
 };
 
 bool DEBUG = false;
-std::string Resources_Path = "./Resources";
+std::string Resources_Path = (Appeal_Default_Resources()+"");
 Named_List<File_Record> Last_Scan;
 Named_List<File_Handle *> Handles;
 
@@ -194,7 +199,7 @@ fs::path Resolve_Path(std::string Path)
 {
 	Path = Normalize_Path(Path);
 	fs::path Direct(Path);
-	if(Direct.is_absolute() || fs::exists(Direct))
+	if(Direct.is_absolute())
 	{
 		return Direct;
 	}
